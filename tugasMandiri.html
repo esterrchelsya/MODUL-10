@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran Perpustakaan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .radio-group { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
+        .radio-item { display: flex; justify-content: space-between; align-items: center; }
+        .btn-container { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            background-color: #3498db;
+        }
+        button:hover { opacity: 0.9; }
+        #hasilOutput {
+            margin-top: 30px;
+            padding: 15px;
+            background: #eef9ff;
+            border-left: 5px solid #3498db;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Pendaftaran Perpustakaan</h2>
+    
+    <form id="pendaftaranForm">
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required>
+        </div>
+
+        <div class="form-group">
+            <label>NIS / NISN</label>
+            <input type="number" id="nis" required>
+        </div>
+
+        <div class="form-group">
+            <label>Jurusan</label>
+            <select id="jurusan" required>
+                <option value="">-- Pilih Jurusan --</option>
+                <option value="RPL">RPL</option>
+                <option value="TKJ">TKJ</option>
+                <option value="DKV">DKV</option>
+                <option value="ANIMASI">ANIMASI</option>
+                <option value="PERHOTELAN">PERHOTELAN</option>
+                <option value="MEKATRONIKA">MEKATRONIKA</option>
+                <option value="TEKNIK GRAFIKA">TEKNIK GRAFIKA</option>
+                <option value="LOGISTIK">LOGISTIK</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Kelas</label>
+            <select id="kelas" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="X">X</option>
+                <option value="XI">XI</option>
+                <option value="XII">XII</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Kelamin</label>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <span>Laki-laki</span>
+                    <input type="radio" name="jk" value="Laki-laki" style="width: auto;">
+                </div>
+                <div class="radio-item">
+                    <span>Perempuan</span>
+                    <input type="radio" name="jk" value="Perempuan" style="width: auto;">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tempat Lahir</label>
+            <input type="text" id="tempatLahir">
+        </div>
+
+        <div class="form-group">
+            <label>Tanggal Lahir</label>
+            <input type="date" id="tglLahir">
+        </div>
+
+        <div class="form-group">
+            <label>Alamat</label>
+            <textarea id="alamat" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>No. HP</label>
+            <input type="tel" id="noHp">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="prosesData()">Daftar</button>
+            <button type="reset" onclick="resetForm()">Kosongkan</button>
+        </div>
+    </form>
+
+    <div id="hasilOutput">
+        <h3>Hasil Pendaftaran:</h3>
+        <div id="kontenHasil"></div>
+    </div>
+</div>
+
+<script>
+    function prosesData() {
+        //mengambil data menggunakan HTML DOM
+        const nama = document.getElementById('nama').value;
+        const nis = document.getElementById('nis').value;
+        const jurusan = document.getElementById('jurusan').value;
+        const kelas = document.getElementById('kelas').value;
+        const tglLahir = document.getElementById('tglLahir').value;
+        const alamat = document.getElementById('alamat').value;
+        
+        //ambil nilai radio button
+        const jk = document.querySelector('input[name="jk"]:checked');
+        const jkValue = jk ? jk.value : "Belum dipilih";
+
+        //validasi sederhana
+        if (!nama || !nis) {
+            alert("Harap isi Nama dan NIS!");
+            return;
+        }
+
+        //menampilkan hasil ke div output
+        const outputDiv = document.getElementById('hasilOutput');
+        const kontenHasil = document.getElementById('kontenHasil');
+
+        outputDiv.style.display = "block";
+        kontenHasil.innerHTML = `
+            <p><strong>Nama:</strong> ${nama}</p>
+            <p><strong>NIS:</strong> ${nis}</p>
+            <p><strong>Jurusan:</strong> ${jurusan}</p>
+            <p><strong>Kelas:</strong> ${kelas}</p>
+            <p><strong>Jenis Kelamin:</strong> ${jkValue}</p>
+            <p><strong>Alamat:</strong> ${alamat}</p>
+            <p><strong>Tanggal Lahir:</strong> ${tglLahir}</p>
+        `;
+        
+        // Scroll otomatis ke hasil
+        outputDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        document.getElementById('hasilOutput').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
